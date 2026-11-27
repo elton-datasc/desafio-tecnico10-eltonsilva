@@ -29,12 +29,19 @@ LOGGER = logging.getLogger(__name__)
 
 
 def connect():
-    return psycopg.connect(make_conninfo(
-        os.environ.get("DATABASE_URL", "host=127.0.0.1 dbname=olist user=olist"),
-        **({"password": os.environ["POSTGRES_PASSWORD"]}
-           if "DATABASE_URL" not in os.environ and "POSTGRES_PASSWORD" in os.environ
-           else {}),
-    ))
+    if os.environ.get("DATABASE_URL"):
+        return psycopg.connect(os.environ["DATABASE_URL"])
+
+    connection_options = {
+        "host": os.environ.get("PGHOST", "127.0.0.1"),
+        "port": os.environ.get("PGPORT", os.environ.get("POSTGRES_PORT", "5433")),
+        "dbname": os.environ.get("PGDATABASE", "olist"),
+        "user": os.environ.get("PGUSER", "olist"),
+    }
+    password = os.environ.get("PGPASSWORD", os.environ.get("POSTGRES_PASSWORD"))
+    if password is not None:
+        connection_options["password"] = password
+    return psycopg.connect(make_conninfo(**connection_options))
 
 
 def copy_source(cursor, table, path, columns):

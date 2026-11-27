@@ -14,24 +14,21 @@ Download the Brazilian E-Commerce Public Dataset by Olist from [Kaggle](https://
 
 ## 2. Prepare the local environment
 
-Use `uv` and Docker Compose. The following commands are for PowerShell. If `uv` is not installed, install it with `winget install --id astral-sh.uv -e` and reopen PowerShell. Replace the example value with a local PostgreSQL password.
+Use Docker Compose. The following commands are for PowerShell. Replace the example value with a local PostgreSQL password.
 
 ```powershell
-uv python install 3.12
-uv venv --python 3.12
-uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
 $env:POSTGRES_PASSWORD = 'replace-with-your-local-password'
 docker compose up -d
 docker compose exec -T postgres pg_isready -U olist -d olist
 ```
 
-Wait for PostgreSQL to accept connections. To use an existing PostgreSQL instance, set `DATABASE_URL` to its connection string instead. Use a database dedicated to this challenge because each load replaces the five tables in the `olist` schema.
+The container is published on `127.0.0.1:5433` by default to avoid conflicts with a local PostgreSQL server on port 5432. If port 5433 is also unavailable, set `$env:POSTGRES_PORT = '5434'` before starting Compose. The pipeline runs in a Linux container, avoiding native PostgreSQL DLL loading restrictions on Windows. To use an existing PostgreSQL instance, set `DATABASE_URL` to its connection string instead. Use a database dedicated to this challenge because each load replaces the five tables in the `olist` schema.
 
 ## 3. Load, query and export
 
 ```powershell
-.\.venv\Scripts\python.exe pipeline.py load
-.\.venv\Scripts\python.exe pipeline.py export
+docker compose --profile tools run --rm pipeline load
+docker compose --profile tools run --rm pipeline export
 ```
 
 The export writes `results/monthly_sales.csv`, `results/top_categories.csv` and `results/payment_exceptions.csv`. The source row counts, measured quality issues and failed runs are logged to `logs/pipeline.log`, with a run ID and exit code 1 on processing failure.
@@ -60,11 +57,11 @@ Get-Content -Raw tests/smoke.sql | docker compose exec -T postgres psql -U olist
 To check idempotence, compare ordered exports across two complete loads:
 
 ```powershell
-.\.venv\Scripts\python.exe pipeline.py load
-.\.venv\Scripts\python.exe pipeline.py export --output-dir results
-.\.venv\Scripts\python.exe pipeline.py load
-$checkDir = Join-Path $env:TEMP ("olist-rerun-" + [guid]::NewGuid().ToString("N"))
-.\.venv\Scripts\python.exe pipeline.py export --output-dir $checkDir
+docker compose --profile tools run --rm pipeline load
+docker compose --profile tools run --rm pipeline export --output-dir results
+docker compose --profile tools run --rm pipeline load
+$checkDir = "results/olist-rerun-" + [guid]::NewGuid().ToString("N")
+docker compose --profile tools run --rm pipeline export --output-dir $checkDir
 foreach ($file in Get-ChildItem results -Filter *.csv) {
     $first = (Get-FileHash -LiteralPath $file.FullName).Hash
     $second = (Get-FileHash -LiteralPath (Join-Path $checkDir $file.Name)).Hash

@@ -153,6 +153,7 @@ activemq-data/
 .env
 /files/*.csv
 /logs/
+/ROTEIRO_ENTREGA.md
 .envrc
 .venv
 env/

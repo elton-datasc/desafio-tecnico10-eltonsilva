@@ -17,10 +17,12 @@ Download the Brazilian E-Commerce Public Dataset by Olist from [Kaggle](https://
 Use Docker Compose. The following commands are for PowerShell. Replace the example value with a local PostgreSQL password.
 
 ```powershell
-$env:POSTGRES_PASSWORD = 'replace-with-your-local-password'
+$env:POSTGRES_PASSWORD = 'YOUR_PASSWORD'
 docker compose up -d
 docker compose exec -T postgres pg_isready -U olist -d olist
 ```
+
+Replace `YOUR_PASSWORD` with a local PostgreSQL password before starting the services.
 
 The container is published on `127.0.0.1:5433` by default to avoid conflicts with a local PostgreSQL server on port 5432. If port 5433 is also unavailable, set `$env:POSTGRES_PORT = '5434'` before starting Compose. The pipeline runs in a Linux container, avoiding native PostgreSQL DLL loading restrictions on Windows. To use an existing PostgreSQL instance, set `DATABASE_URL` to its connection string instead. Use a database dedicated to this challenge because each load replaces the five tables in the `olist` schema.
 
@@ -96,3 +98,13 @@ Blank categories appear as `uncategorized`, and category ties use ascending cate
 The CSV counts and reconciliation totals were checked independently. The Python loader, PostgreSQL queries, smoke test and rerun comparison still need to be run in an environment with a working Python installation and PostgreSQL. The results directory should contain the three verified exports before submission.
 
 AI assisted with the first draft of the loader, SQL and test fixture. Use the verification steps above to review the implementation. Before submitting, record the actual time spent and the decisions you personally tested. Record the English walkthrough using the fictional test scenario or another fixture distinct from the challenge example. Demonstrate the load, expected versus actual results and the relevant SQL. Include the repository URL, full commit hash and accessible video URL in the submission.
+
+## Submission details
+
+- **Case:** Case 10 — Sales and payment reconciliation.
+- **Focus:** A reproducible local data load and three business reports: monthly sales, top categories and payment exceptions.
+- **Approximate time spent:** 2 hours and 40 minutes.
+- **Repository:** [elton-datasc/desafio-tecnico10-eltonsilva](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva).
+- **Commit to evaluate:** [bf2fa40c458cdf21c910406b7a40e670df3d7051](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva/commit/bf2fa40c458cdf21c910406b7a40e670df3d7051).
+- **Video walkthrough:** [Watch the video](https://1drv.ms/v/c/2d5629b4ecf7113e/IQAbpGDqthikQpb6ROJtL0LTAS9a8mHvdm6Wz2TnJmxaOEE?e=ZhMwa2).
+- **Execution note:** Set the PostgreSQL password in PowerShell before starting the solution: `$env:POSTGRES_PASSWORD = 'YOUR_PASSWORD'`, replacing `YOUR_PASSWORD` with your local password.

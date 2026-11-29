@@ -106,5 +106,5 @@ AI assisted with the first draft of the loader, SQL and test fixture. Use the ve
 - **Approximate time spent:** 2 hours and 40 minutes.
 - **Repository:** [elton-datasc/desafio-tecnico10-eltonsilva](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva).
 - **Commit to evaluate:** [bf2fa40c458cdf21c910406b7a40e670df3d7051](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva/commit/bf2fa40c458cdf21c910406b7a40e670df3d7051).
-- **Video walkthrough:** [Watch the video](https://1drv.ms/v/c/2d5629b4ecf7113e/IQAbpGDqthikQpb6ROJtL0LTAS9a8mHvdm6Wz2TnJmxaOEE?e=ZhMwa2).
+- **Video walkthrough:** [Watch the video](https://1drv.ms/v/c/2d5629b4ecf7113e/IQAbpGDqthikQpb6ROJtL0LTAS9a8mHvdm6Wz2TnJmxaOEE?e=ZhMwa2). [Alternative: Video Project 5](https://1drv.ms/f/c/2d5629b4ecf7113e/IgBUUhsWPgqPQJ1yPelsvxUkAYRPb6FXjBEi-71Jofzw2o4?e=cB5and).
 - **Execution note:** Set the PostgreSQL password in PowerShell before starting the solution: `$env:POSTGRES_PASSWORD = 'YOUR_PASSWORD'`, replacing `YOUR_PASSWORD` with your local password.

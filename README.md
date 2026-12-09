@@ -75,7 +75,9 @@ Check the committed row counts in the log as well. To verify recovery, use a sep
 
 ## Decisions and observed data quality
 
-**Solution Architecture**
+### Solution Architecture
+
+![alt text](Arquitetura.svg)
 
 ### Architecture overview
 
@@ -122,7 +124,7 @@ Blank categories appear as `uncategorized`, and category ties use ascending cate
 
 The CSV counts and reconciliation totals were checked independently. The Python loader, PostgreSQL queries, smoke test and rerun comparison still need to be run in an environment with a working Python installation and PostgreSQL. The results directory should contain the three verified exports before submission.
 
-AI assisted with the first draft of the loader, SQL and test fixture.
+AI assisted with the first draft of the loader, SQL and test fixture. Use the verification steps above to review the implementation. Before submitting, record the actual time spent and the decisions you personally tested. Record the English walkthrough using the fictional test scenario or another fixture distinct from the challenge example. Demonstrate the load, expected versus actual results and the relevant SQL. Include the repository URL, full commit hash and accessible video URL in the submission.
 
 ## Submission details
 

@@ -75,6 +75,31 @@ Check the committed row counts in the log as well. To verify recovery, use a sep
 
 ## Decisions and observed data quality
 
+**Solution Architecture**
+
+### Architecture overview
+
+The solution follows an **ELT (Extract, Load, and Transform) architecture**, using Python, PostgreSQL, SQL, and Docker.
+
+| Layer | Responsibility |
+| --- | --- |
+| Data sources | Provide customer, product, order, item, and payment data. |
+| Extract and load | Read, validate, and load CSV files efficiently. |
+| Data storage | Store structured data and ensure data integrity. |
+| Transform | Apply business rules, calculate metrics, and identify financial discrepancies. |
+| Business outputs | Provide reliable reports for business decisions. |
+
+### Key architectural principles
+
+- **Simplicity:** Avoid unnecessary architectural complexity.
+- **Reproducibility:** Provide a consistent execution environment.
+- **Atomicity:** Prevent partially loaded data.
+- **Idempotency:** Prevent duplicate records during repeated executions.
+- **Data integrity:** Enforce database constraints.
+- **Efficiency:** Use streaming and bulk loading.
+- **Traceability:** Track pipeline executions and errors.
+- **Consistency:** Control concurrent operations.
+
 **Atomic snapshot.** The files represent a full snapshot. Streaming COPY into typed tables keeps memory use bounded and primary and foreign keys catch structural problems. A transactional truncate and reload makes identical reruns reproducible and restores the previous snapshot on failure. Advisory locks serialize loads and prevent reports from mixing snapshots. The trade-off is that loading can block queries. For larger or more frequent arrivals, consider staging, validation before publication, and incremental merges with a defined deletion policy.
 
 **Reconciliation grain.** Items and payments each have a composite key and may both occur several times per order. Aggregating them separately produces one comparison per order. A direct join would repeat each side's amounts. A source-level check computed order totals independently from the CSVs using decimal arithmetic. The SQL fixture encodes this decision and the one-cent boundary.
@@ -106,5 +131,5 @@ AI assisted with the first draft of the loader, SQL and test fixture. Use the ve
 - **Approximate time spent:** 2 hours and 40 minutes.
 - **Repository:** [elton-datasc/desafio-tecnico10-eltonsilva](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva).
 - **Commit to evaluate:** [bf2fa40c458cdf21c910406b7a40e670df3d7051](https://github.com/elton-datasc/desafio-tecnico10-eltonsilva/commit/bf2fa40c458cdf21c910406b7a40e670df3d7051).
-- **Video walkthrough:** [Watch the video](https://1drv.ms/v/c/2d5629b4ecf7113e/IQAbpGDqthikQpb6ROJtL0LTAS9a8mHvdm6Wz2TnJmxaOEE?e=ZhMwa2). [Alternative: Video Project 5](https://1drv.ms/f/c/2d5629b4ecf7113e/IgBUUhsWPgqPQJ1yPelsvxUkAYRPb6FXjBEi-71Jofzw2o4?e=cB5and).
+- **Video walkthrough:** [Watch the video](https://1drv.ms/v/c/2d5629b4ecf7113e/IQAbpGDqthikQpb6ROJtL0LTAS9a8mHvdm6Wz2TnJmxaOEE?e=ZhMwa2). [Alternative: Video_link](https://1drv.ms/f/c/2d5629b4ecf7113e/IgBUUhsWPgqPQJ1yPelsvxUkAYRPb6FXjBEi-71Jofzw2o4?e=cB5and).
 - **Execution note:** Set the PostgreSQL password in PowerShell before starting the solution: `$env:POSTGRES_PASSWORD = 'YOUR_PASSWORD'`, replacing `YOUR_PASSWORD` with your local password.
